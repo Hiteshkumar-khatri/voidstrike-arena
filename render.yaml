@@ -1,0 +1,14 @@
+# Render Blueprint — Render reads this file when you choose New > Blueprint.
+services:
+  - type: web
+    name: voidstrike-arena
+    runtime: node
+    plan: free
+    region: singapore # closest Render region to Pakistan (cannot be changed later)
+    # --include=dev: the build tools (vite, esbuild) are dev dependencies
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

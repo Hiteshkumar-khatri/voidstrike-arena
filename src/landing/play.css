@@ -1,0 +1,181 @@
+/* play.css — restyles the /play menu, lobby and results screens to the Voidstrike identity.
+   Pure presentation: class names and markup behavior from Home.tsx are unchanged.
+   Written against the v12 menu (difficulty + weapon pickers, tabbed side panel). */
+
+.ui-screen {
+  overflow-y: auto;
+  padding: 20px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(141, 240, 193, 0.1), transparent 55%),
+    radial-gradient(ellipse at center, rgba(5, 8, 18, 0.3), rgba(4, 6, 14, 0.85));
+}
+/* centered when there's room; scrolls (never clips) when there isn't */
+.ui-menu > .menu-panel,
+.ui-menu > .side-panel,
+.ui-lobby > .lobby-panel,
+.ui-ended > .ended-panel {
+  margin-block: auto;
+}
+
+.menu-panel,
+.lobby-panel,
+.ended-panel,
+.ui-menu .side-panel {
+  border-radius: 28px;
+  border: 2px solid rgba(141, 240, 193, 0.3);
+  background: rgba(6, 10, 22, 0.88);
+  box-shadow: 0 0 60px rgba(141, 240, 193, 0.08), inset 0 0 80px rgba(20, 40, 90, 0.18);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8fa4d0;
+  text-decoration: none;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.back-link:hover {
+  color: #8df0c1;
+  transform: translateX(-3px);
+}
+
+.ui-menu .game-title,
+.game-title {
+  font-family: "Unbounded", "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: clamp(28px, 6vw, 38px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-shadow: none;
+}
+.game-title span {
+  display: block;
+  color: #8df0c1;
+  text-shadow: 0 0 28px rgba(141, 240, 193, 0.45);
+}
+.game-sub {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 12px;
+  margin-top: 8px;
+}
+.field-label,
+.diff-label,
+.menu-divider {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+/* buttons / inputs → pills */
+.ui-btn {
+  border-radius: 999px;
+  font-family: "Unbounded", "Orbitron", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  padding: 14px 20px;
+}
+.ui-menu .btn-row .ui-btn {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.ui-btn.primary {
+  background: #8df0c1;
+  border-color: #8df0c1;
+  color: #05070f;
+}
+.ui-btn.primary:hover:not(:disabled) {
+  background: #a8ffd6;
+  box-shadow: 0 0 28px rgba(141, 240, 193, 0.5);
+}
+.ui-btn small {
+  font-family: "Rajdhani", sans-serif;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+.ui-input {
+  border-radius: 999px;
+  padding: 13px 20px;
+}
+.ui-input.code,
+.code-chip {
+  font-family: "Unbounded", "Orbitron", sans-serif;
+}
+.code-chip {
+  border-radius: 999px;
+}
+
+/* difficulty + weapon pickers */
+.diff-btn {
+  border-radius: 999px;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 10px 4px;
+}
+.weapon-hint {
+  margin: -6px 0 16px;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: #8fa4d0;
+}
+
+/* side panel: tabs, leaderboard, settings */
+.tab {
+  font-family: "Space Mono", ui-monospace, monospace;
+  letter-spacing: 0.12em;
+}
+.tab.on {
+  color: #8df0c1;
+  border-bottom-color: #8df0c1;
+  background: rgba(141, 240, 193, 0.06);
+}
+.lb-table th {
+  font-family: "Space Mono", ui-monospace, monospace;
+  letter-spacing: 0.12em;
+}
+.lb-table tbody tr:first-child td {
+  color: #8df0c1;
+}
+.set-row input[type="range"],
+.set-row.check input {
+  accent-color: #8df0c1;
+}
+
+.ui-lobby h2,
+.ui-ended h2 {
+  font-family: "Unbounded", "Orbitron", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* the v12 stylesheet already stacks the menu at <=900px; keep everything reachable by scrolling */
+@media (max-width: 900px) {
+  .ui-menu,
+  .ui-lobby,
+  .ui-ended {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .ui-menu {
+    align-content: flex-start;
+  }
+  .ended-panel,
+  .lobby-panel {
+    min-width: 0;
+    width: min(420px, 100%);
+  }
+  .player-list {
+    min-width: 0;
+  }
+}
+
+.weapon-hint {
+  text-wrap: balance;
+  line-height: 1.4;
+}
